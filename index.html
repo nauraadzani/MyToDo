@@ -3,896 +3,798 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MyToDo - Aplikasi Manajemen Tugas</title>
+    <title>MyToDo - Kelola Tugasmu</title>
+    
+    <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Poppins -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --primary-color: #5D9CEC; /* Biru Muda Pastel */
+            --secondary-color: #48C774; /* Hijau Pastel */
+            --bg-color: #F4F7F6; /* Abu Muda */
+            --text-dark: #333333;
+            --text-muted: #888888;
+            --card-radius: 12px;
+            --nav-radius: 50px;
         }
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #f5f7fa 0%, #e8eef3 100%);
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            overflow-x: hidden;
             min-height: 100vh;
         }
 
         /* Loading Screen */
-        #loadingScreen {
+        #loading-screen {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 100%);
+            background: white;
+            z-index: 9999;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            z-index: 9999;
             transition: opacity 0.5s ease;
         }
 
-        .loading-spinner {
-            width: 70px;
-            height: 70px;
-            border: 6px solid rgba(255, 255, 255, 0.3);
-            border-top-color: white;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .motivation-text {
-            color: white;
-            font-size: 1.3rem;
-            margin-top: 30px;
-            text-align: center;
-            padding: 0 30px;
-            font-weight: 500;
-            animation: fadeInUp 1s ease;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Navbar */
-        .navbar {
-            background: white !important;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
-            padding: 1rem 0;
-        }
-
-        .navbar-brand {
-            font-weight: 700;
-            background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-size: 1.6rem;
-        }
-
-        .nav-pills .nav-link {
-            border-radius: 50px;
-            padding: 0.6rem 1.8rem;
-            margin: 0 0.3rem;
-            transition: all 0.3s ease;
-            font-weight: 500;
-            color: #555;
-        }
-
-        .nav-pills .nav-link:hover {
-            background: rgba(109, 213, 237, 0.1);
-            color: #2193b0;
-        }
-
-        .nav-pills .nav-link.active {
-            background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 100%);
-            color: white;
-        }
-
-        /* Cards */
-        .card {
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            transition: all 0.3s ease;
+        /* Navigasi Oval */
+        .navbar-oval {
             background: white;
+            border-radius: var(--nav-radius);
+            padding: 10px 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-top: 20px;
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
-        }
-
-        /* Form Controls */
-        .form-control, .form-select {
-            border-radius: 10px;
-            border: 2px solid #e8eef3;
-            padding: 0.75rem 1.2rem;
-            transition: all 0.3s ease;
-            font-size: 0.95rem;
-        }
-
-        .form-control:focus, .form-select:focus {
-            border-color: #6dd5ed;
-            box-shadow: 0 0 0 0.2rem rgba(109, 213, 237, 0.25);
-        }
-
-        /* Buttons */
-        .btn {
-            border-radius: 10px;
-            padding: 0.65rem 1.8rem;
+        .nav-link {
+            color: var(--text-dark);
             font-weight: 500;
-            transition: all 0.3s ease;
-            border: none;
+            transition: 0.3s;
         }
 
-        .btn-primary {
-            background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 100%);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(109, 213, 237, 0.4);
-        }
-
-        .btn-success {
-            background: linear-gradient(135deg, #a8edea 0%, #52c234 100%);
-        }
-
-        .btn-warning {
-            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
-        }
-
-        .btn-danger {
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color);
         }
 
         /* Auth Container */
         .auth-container {
-            max-width: 480px;
-            margin: 60px auto;
-            padding: 0 20px;
-        }
-
-        .auth-card {
+            max-width: 450px;
+            margin: 80px auto;
+            padding: 30px;
             background: white;
             border-radius: 20px;
-            padding: 3rem;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
         }
 
-        .auth-header {
-            text-align: center;
-            margin-bottom: 2.5rem;
-        }
-
-        .auth-header h2 {
-            background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .auth-header p {
-            color: #6c757d;
-            font-size: 0.95rem;
-        }
-
-        /* Task Item */
-        .task-item {
+        /* Task Cards */
+        .task-card {
             background: white;
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 1.2rem;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
-            transition: all 0.4s ease;
-            animation: slideIn 0.5s ease;
-            border-left: 4px solid transparent;
+            border: none;
+            border-radius: var(--card-radius);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 15px;
+            overflow: hidden;
         }
 
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateX(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+        .task-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.08);
         }
 
-        .task-item:hover {
-            box-shadow: 0 5px 25px rgba(0,0,0,0.12);
-            transform: translateX(5px);
-        }
+        .priority-high { border-left: 5px solid #ff6b6b; }
+        .priority-medium { border-left: 5px solid #feca57; }
+        .priority-low { border-left: 5px solid #48C774; }
 
-        .task-item.priority-high {
-            border-left-color: #ff6b6b;
-        }
-
-        .task-item.priority-medium {
-            border-left-color: #feca57;
-        }
-
-        .task-item.priority-low {
-            border-left-color: #48dbfb;
-        }
-
-        .task-item.completed {
+        .task-done {
             opacity: 0.6;
-            background: #f8f9fa;
+            background-color: #f9f9f9;
         }
-
-        .task-item.completed .task-title {
+        
+        .task-done .task-title {
             text-decoration: line-through;
-            color: #95a5a6;
+            color: var(--text-muted);
         }
 
-        .task-item.fade-out {
-            animation: fadeOut 0.5s ease forwards;
+        /* Custom Inputs */
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+            padding: 10px 15px;
+            box-shadow: none;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(93, 156, 236, 0.15);
+        }
+
+        /* Buttons */
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            border: none;
+            color: white;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-weight: 500;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #4a89d6;
+            color: white;
+        }
+
+        .btn-action {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            border: none;
+        }
+
+        .btn-check-custom { background: #e3f9e5; color: #28a745; }
+        .btn-check-custom:hover { background: #28a745; color: white; }
+
+        .btn-edit-custom { background: #fff3cd; color: #ffc107; }
+        .btn-edit-custom:hover { background: #ffc107; color: white; }
+
+        .btn-delete-custom { background: #ffe3e3; color: #dc3545; }
+        .btn-delete-custom:hover { background: #dc3545; color: white; }
+
+        /* Animation */
+        .fade-out {
+            animation: fadeOut 0.5s forwards;
         }
 
         @keyframes fadeOut {
             to {
                 opacity: 0;
-                transform: translateX(-100%);
+                transform: translateX(20px);
+                height: 0;
+                margin: 0;
+                padding: 0;
             }
         }
 
-        .task-title {
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: #2c3e50;
-            margin: 0;
-        }
-
-        .task-description {
-            color: #7f8c8d;
-            font-size: 0.9rem;
-            margin-top: 0.5rem;
-        }
-
-        .priority-badge {
-            display: inline-block;
-            padding: 0.3rem 1rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
-
-        .priority-high {
-            background: #ffe5e5;
-            color: #ff6b6b;
-        }
-
-        .priority-medium {
-            background: #fff4e0;
-            color: #feca57;
-        }
-
-        .priority-low {
-            background: #e0f7ff;
-            color: #48dbfb;
-        }
-
-        .category-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-            padding: 0.3rem 1rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            background: #e8eef3;
-            color: #555;
-        }
-
-        /* Profile Avatar */
-        .profile-avatar {
-            width: 130px;
-            height: 130px;
+        /* Floating Add Button (Mobile) */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            color: white;
             border-radius: 50%;
-            background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 3.5rem;
-            color: white;
-            font-weight: 700;
-            margin: 0 auto 2rem;
-            box-shadow: 0 5px 20px rgba(109, 213, 237, 0.3);
-        }
-
-        /* Stats Card */
-        .stat-card {
-            text-align: center;
-            padding: 1.5rem;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .stat-card h3 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-card p {
-            margin: 0;
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        /* Toast Notification */
-        .toast-notification {
-            position: fixed;
-            top: 90px;
-            right: 20px;
-            padding: 1.2rem 1.8rem;
-            border-radius: 12px;
-            background: white;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
-            z-index: 1050;
-            animation: slideInRight 0.5s ease;
-            max-width: 350px;
-        }
-
-        @keyframes slideInRight {
-            from {
-                opacity: 0;
-                transform: translateX(100%);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .toast-success {
-            border-left: 4px solid #52c234;
-        }
-
-        .toast-error {
-            border-left: 4px solid #ff6b6b;
-        }
-
-        .toast-warning {
-            border-left: 4px solid #feca57;
-        }
-
-        .toast-info {
-            border-left: 4px solid #48dbfb;
-        }
-
-        /* Filter Buttons */
-        .filter-group {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            margin-bottom: 1.5rem;
-        }
-
-        .filter-btn {
-            padding: 0.5rem 1.2rem;
-            border-radius: 25px;
-            border: 2px solid #e8eef3;
-            background: white;
-            color: #555;
-            font-weight: 500;
-            transition: all 0.3s ease;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(93, 156, 236, 0.4);
             cursor: pointer;
+            z-index: 100;
         }
-
-        .filter-btn:hover {
-            border-color: #6dd5ed;
-            color: #2193b0;
-        }
-
-        .filter-btn.active {
-            background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 100%);
-            color: white;
-            border-color: transparent;
-        }
-
-        /* Empty State */
-        .empty-state {
-            text-align: center;
-            padding: 4rem 2rem;
-        }
-
-        .empty-state i {
-            font-size: 4rem;
-            color: #e8eef3;
-            margin-bottom: 1rem;
-        }
-
-        .empty-state h4 {
-            color: #95a5a6;
-            font-weight: 600;
-        }
-
-        .empty-state p {
-            color: #bdc3c7;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .task-item {
-                padding: 1.2rem;
-            }
-            
-            .auth-card {
-                padding: 2rem;
-            }
-
-            .navbar-brand {
-                font-size: 1.3rem;
-            }
-
-            .btn {
-                padding: 0.55rem 1.2rem;
-                font-size: 0.9rem;
-            }
-
-            .task-title {
-                font-size: 1rem;
-            }
-
-            .profile-avatar {
-                width: 100px;
-                height: 100px;
-                font-size: 2.5rem;
-            }
-
-            .toast-notification {
-                right: 10px;
-                left: 10px;
-                max-width: none;
-            }
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        /* Task Checkbox */
-        .task-checkbox {
-            width: 24px;
-            height: 24px;
-            cursor: pointer;
-            accent-color: #52c234;
-        }
-
-        /* Modal Styles */
-        .modal-content {
-            border-radius: 15px;
-            border: none;
-        }
-
-        .modal-header {
-            border-bottom: 2px solid #e8eef3;
-            padding: 1.5rem;
-        }
-
-        .modal-body {
-            padding: 2rem;
-        }
+        .fab:hover { transform: scale(1.1); }
     </style>
 </head>
 <body>
+
     <!-- Loading Screen -->
-    <div id="loadingScreen">
-        <div class="loading-spinner"></div>
-        <div class="motivation-text" id="motivationText"></div>
+    <div id="loading-screen">
+        <div class="spinner-border text-primary mb-3" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <h5 class="fw-bold text-secondary">MyToDo</h5>
+        <p id="loading-quote" class="text-muted fst-italic text-center px-4">"Memuat motivasi..."</p>
     </div>
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
-        <div class="container">
-            <a class="navbar-brand" href="#"><i class="fas fa-check-circle"></i> MyToDo</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto" id="navMenu"></ul>
+    <!-- Notification Toast -->
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 10000">
+        <div id="liveToast" class="toast align-items-center text-white bg-primary border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toast-message">
+                    Notifikasi baru.
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
             </div>
         </div>
-    </nav>
+    </div>
 
-    <!-- Main Container -->
-    <div class="container mt-4 mb-5" id="mainContainer"></div>
+    <!-- AUTH SECTION (Login/Register) -->
+    <div id="auth-section" class="container" style="display: none;">
+        <div class="auth-container">
+            <div class="text-center mb-4">
+                <h3 class="fw-bold text-primary">MyToDo</h3>
+                <p class="text-muted">Kelola tugasmu dengan mudah</p>
+            </div>
 
+            <!-- Login Form -->
+            <form id="login-form">
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" id="login-email" required placeholder="user@example.com">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" id="login-password" required placeholder="******">
+                </div>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="remember-me">
+                    <label class="form-check-label" for="remember-me">Remember Me</label>
+                </div>
+                <button type="submit" class="btn btn-primary-custom w-100 mb-3">Masuk</button>
+                <div class="text-center">
+                    <small>Belum punya akun? <a href="#" onclick="switchAuth('register')">Daftar sekarang</a></small>
+                </div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" style="display: none;">
+                <div class="mb-3">
+                    <label class="form-label">Nama Lengkap</label>
+                    <input type="text" class="form-control" id="reg-name" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" id="reg-email" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password (Min. 6 Karakter)</label>
+                    <input type="password" class="form-control" id="reg-password" minlength="6" required>
+                </div>
+                <button type="submit" class="btn btn-success w-100 mb-3" style="border-radius: 10px;">Daftar</button>
+                <div class="text-center">
+                    <small>Sudah punya akun? <a href="#" onclick="switchAuth('login')">Login di sini</a></small>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN APP SECTION -->
+    <div id="app-section" style="display: none;">
+        
+        <!-- Navbar Oval -->
+        <div class="container sticky-top">
+            <nav class="navbar navbar-expand-lg navbar-oval d-flex justify-content-between align-items-center">
+                <a class="navbar-brand fw-bold text-primary" href="#"><i class="fas fa-check-double me-2"></i>MyToDo</a>
+                
+                <div class="d-flex align-items-center gap-3">
+                    <span class="d-none d-md-block text-muted">Halo, <span id="user-display-name" class="fw-bold">User</span></span>
+                    <div class="dropdown">
+                        <button class="btn btn-light rounded-circle" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end border-0 shadow">
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#profileModal"><i class="fas fa-cog me-2"></i>Edit Profil</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div class="container mt-4 pb-5">
+            <!-- Summary & Add Input -->
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card border-0 shadow-sm p-3 h-100" style="border-radius: 15px; background: #e3f2fd;">
+                        <h5 class="fw-bold mb-1">Hari ini</h5>
+                        <h2 class="text-primary fw-bold" id="current-date">Senin, 1 Jan</h2>
+                        <div class="mt-auto">
+                            <span class="badge bg-white text-primary shadow-sm" id="pending-count">0 Tugas Aktif</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8 mb-4">
+                    <div class="card border-0 shadow-sm p-4 h-100" style="border-radius: 15px;">
+                        <h5 class="fw-bold mb-3">Tambah Tugas Baru</h5>
+                        <form id="add-task-form" class="row g-2">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" id="task-input" placeholder="Apa yang harus dilakukan?" required>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="task-priority">
+                                    <option value="low">Low Priority</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High Priority</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="date" class="form-control" id="task-deadline" required>
+                            </div>
+                            <div class="col-12 mt-2">
+                                <button type="submit" class="btn btn-primary-custom w-100"><i class="fas fa-plus me-2"></i>Tambah Tugas</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-primary active" onclick="filterTasks('all', this)">Semua</button>
+                    <button type="button" class="btn btn-outline-primary" onclick="filterTasks('active', this)">Belum</button>
+                    <button type="button" class="btn btn-outline-primary" onclick="filterTasks('completed', this)">Selesai</button>
+                </div>
+                <div class="input-group" style="width: 250px;">
+                    <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-muted"></i></span>
+                    <input type="text" class="form-control border-start-0" id="search-input" placeholder="Cari tugas..." onkeyup="renderTasks()">
+                </div>
+            </div>
+
+            <!-- Task List -->
+            <div id="task-list" class="row">
+                <!-- Tasks will be injected here -->
+            </div>
+            
+            <!-- Empty State -->
+            <div id="empty-state" class="text-center py-5 d-none">
+                <img src="https://cdn-icons-png.flaticon.com/512/7486/7486744.png" width="120" alt="No tasks" style="opacity: 0.5;">
+                <p class="text-muted mt-3">Tidak ada tugas ditemukan. Santai sejenak!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div class="modal fade" id="editTaskModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 15px;">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold">Edit Tugas</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="edit-task-id">
+                    <div class="mb-3">
+                        <label class="form-label">Nama Tugas</label>
+                        <input type="text" class="form-control" id="edit-task-text">
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <label class="form-label">Prioritas</label>
+                            <select class="form-select" id="edit-task-priority">
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Deadline</label>
+                            <input type="date" class="form-control" id="edit-task-deadline">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary-custom" onclick="saveTaskChanges()">Simpan Perubahan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal fade" id="profileModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content" style="border-radius: 15px;">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Profil</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="profile-form">
+                        <div class="mb-3">
+                            <label class="form-label">Nama Lengkap</label>
+                            <input type="text" class="form-control" id="profile-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email (Read Only)</label>
+                            <input type="email" class="form-control bg-light" id="profile-email" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password Baru (Opsional)</label>
+                            <input type="password" class="form-control" id="profile-password" placeholder="Kosongkan jika tidak ingin mengubah">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary-custom" onclick="updateProfile()">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Main Logic Script -->
     <script>
-        // ==================== UTILITY FUNCTIONS ====================
-        const Utils = {
-            hashPassword: (password) => {
-                let hash = 0;
-                for (let i = 0; i < password.length; i++) {
-                    const char = password.charCodeAt(i);
-                    hash = ((hash << 5) - hash) + char;
-                    hash = hash & hash;
+        // --- DATA & STATE MANAGEMENT ---
+        const quotes = [
+            "Mulai dari yang kecil, selesaikan yang besar.",
+            "Fokus pada progres, bukan kesempurnaan.",
+            "Satu tugas selesai lebih baik dari seribu rencana.",
+            "Jangan tunggu nanti, lakukan sekarang.",
+            "Disiplin adalah kunci kebebasan."
+        ];
+
+        let currentUser = null;
+        let tasks = [];
+        let currentFilter = 'all';
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            showLoading();
+            loadDate();
+            checkSession();
+        });
+
+        function showLoading() {
+            const screen = document.getElementById('loading-screen');
+            const quoteEl = document.getElementById('loading-quote');
+            quoteEl.innerText = `"${quotes[Math.floor(Math.random() * quotes.length)]}"`;
+            
+            setTimeout(() => {
+                screen.style.opacity = '0';
+                setTimeout(() => {
+                    screen.style.display = 'none';
+                }, 500);
+            }, 1500);
+        }
+
+        function loadDate() {
+            const options = { weekday: 'long', day: 'numeric', month: 'short' };
+            document.getElementById('current-date').innerText = new Date().toLocaleDateString('id-ID', options);
+            // Set default date input to today
+            document.getElementById('task-deadline').valueAsDate = new Date();
+        }
+
+        function showToast(message, type = 'primary') {
+            const toastEl = document.getElementById('liveToast');
+            const toastBody = document.getElementById('toast-message');
+            
+            toastEl.className = `toast align-items-center text-white bg-${type} border-0`;
+            toastBody.innerText = message;
+            
+            const toast = new bootstrap.Toast(toastEl);
+            toast.show();
+        }
+
+        // --- AUTH SYSTEM ---
+
+        function checkSession() {
+            // Cek localStorage (Remember me) atau sessionStorage
+            const sessionUser = localStorage.getItem('myToDo_session') || sessionStorage.getItem('myToDo_session');
+            
+            if (sessionUser) {
+                currentUser = JSON.parse(sessionUser);
+                loadUserData();
+                showApp();
+            } else {
+                showAuth();
+            }
+        }
+
+        function showAuth() {
+            document.getElementById('auth-section').style.display = 'block';
+            document.getElementById('app-section').style.display = 'none';
+        }
+
+        function showApp() {
+            document.getElementById('auth-section').style.display = 'none';
+            document.getElementById('app-section').style.display = 'block';
+            document.getElementById('user-display-name').innerText = currentUser.name.split(' ')[0];
+        }
+
+        function switchAuth(type) {
+            if (type === 'register') {
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('register-form').style.display = 'block';
+            } else {
+                document.getElementById('login-form').style.display = 'block';
+                document.getElementById('register-form').style.display = 'none';
+            }
+        }
+
+        // Register Logic
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+
+            let users = JSON.parse(localStorage.getItem('myToDo_users')) || [];
+            
+            if (users.find(u => u.email === email)) {
+                showToast("Email sudah terdaftar!", "danger");
+                return;
+            }
+
+            // Simple Hash (Simulation)
+            const hashedPassword = btoa(password);
+
+            const newUser = { id: Date.now(), name, email, password: hashedPassword };
+            users.push(newUser);
+            localStorage.setItem('myToDo_users', JSON.stringify(users));
+
+            showToast("Registrasi berhasil! Silakan login.", "success");
+            switchAuth('login');
+            this.reset();
+        });
+
+        // Login Logic
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const rememberMe = document.getElementById('remember-me').checked;
+
+            let users = JSON.parse(localStorage.getItem('myToDo_users')) || [];
+            const user = users.find(u => u.email === email && u.password === btoa(password));
+
+            if (user) {
+                currentUser = user;
+                const storage = rememberMe ? localStorage : sessionStorage;
+                storage.setItem('myToDo_session', JSON.stringify(user));
+                
+                showToast(`Selamat datang, ${user.name}!`, "success");
+                loadUserData();
+                showApp();
+            } else {
+                showToast("Email atau password salah!", "danger");
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('myToDo_session');
+            sessionStorage.removeItem('myToDo_session');
+            currentUser = null;
+            location.reload();
+        }
+
+        // Profile Logic
+        document.getElementById('profileModal').addEventListener('show.bs.modal', () => {
+            document.getElementById('profile-name').value = currentUser.name;
+            document.getElementById('profile-email').value = currentUser.email;
+            document.getElementById('profile-password').value = '';
+        });
+
+        function updateProfile() {
+            const newName = document.getElementById('profile-name').value;
+            const newPass = document.getElementById('profile-password').value;
+            
+            let users = JSON.parse(localStorage.getItem('myToDo_users')) || [];
+            const index = users.findIndex(u => u.id === currentUser.id);
+
+            if (index !== -1) {
+                users[index].name = newName;
+                currentUser.name = newName;
+
+                if (newPass && newPass.length >= 6) {
+                    users[index].password = btoa(newPass);
+                    currentUser.password = btoa(newPass);
+                } else if (newPass && newPass.length < 6) {
+                    showToast("Password minimal 6 karakter", "warning");
+                    return;
                 }
-                return btoa(hash.toString(36));
-            },
-            
-            validateEmail: (email) => {
-                const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                return regex.test(email);
-            },
-            
-            formatDate: (dateString) => {
-                const date = new Date(dateString);
-                const options = { day: 'numeric', month: 'long', year: 'numeric' };
-                return date.toLocaleDateString('id-ID', options);
-            },
-            
-            showToast: (message, type = 'success') => {
-                const existingToast = document.querySelector('.toast-notification');
-                if (existingToast) existingToast.remove();
+
+                localStorage.setItem('myToDo_users', JSON.stringify(users));
                 
-                const icons = {
-                    success: 'fa-circle-check',
-                    error: 'fa-circle-xmark',
-                    warning: 'fa-triangle-exclamation',
-                    info: 'fa-circle-info'
-                };
+                // Update Session
+                if (localStorage.getItem('myToDo_session')) localStorage.setItem('myToDo_session', JSON.stringify(currentUser));
+                else sessionStorage.setItem('myToDo_session', JSON.stringify(currentUser));
+
+                document.getElementById('user-display-name').innerText = newName.split(' ')[0];
+                bootstrap.Modal.getInstance(document.getElementById('profileModal')).hide();
+                showToast("Profil berhasil diperbarui", "success");
+            }
+        }
+
+        // --- TASK MANAGEMENT SYSTEM ---
+
+        function loadUserData() {
+            const allTasks = JSON.parse(localStorage.getItem('myToDo_tasks')) || [];
+            // Filter tasks only for current user
+            tasks = allTasks.filter(t => t.userId === currentUser.id);
+            renderTasks();
+        }
+
+        function saveTasksToStorage() {
+            const allTasks = JSON.parse(localStorage.getItem('myToDo_tasks')) || [];
+            // Remove current user's old tasks
+            const otherTasks = allTasks.filter(t => t.userId !== currentUser.id);
+            // Combine with current state
+            const newAllTasks = [...otherTasks, ...tasks];
+            localStorage.setItem('myToDo_tasks', JSON.stringify(newAllTasks));
+            updateStats();
+        }
+
+        function updateStats() {
+            const pending = tasks.filter(t => !t.isCompleted).length;
+            document.getElementById('pending-count').innerText = `${pending} Tugas Aktif`;
+        }
+
+        // Add Task
+        document.getElementById('add-task-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const text = document.getElementById('task-input').value;
+            const priority = document.getElementById('task-priority').value;
+            const deadline = document.getElementById('task-deadline').value;
+
+            const newTask = {
+                id: Date.now(),
+                userId: currentUser.id,
+                text: text,
+                priority: priority,
+                deadline: deadline,
+                isCompleted: false,
+                createdAt: new Date().toISOString()
+            };
+
+            tasks.unshift(newTask); // Add to top
+            saveTasksToStorage();
+            renderTasks();
+            this.reset();
+            document.getElementById('task-deadline').valueAsDate = new Date(); // Reset date
+            showToast("Tugas berhasil ditambahkan", "success");
+        });
+
+        // Filter Function
+        function filterTasks(type, btn) {
+            currentFilter = type;
+            
+            // UI Button Active State
+            const btns = btn.parentNode.querySelectorAll('.btn');
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            renderTasks();
+        }
+
+        // Render Tasks
+        function renderTasks() {
+            const listContainer = document.getElementById('task-list');
+            const searchVal = document.getElementById('search-input').value.toLowerCase();
+            listContainer.innerHTML = '';
+
+            let filteredTasks = tasks.filter(task => {
+                const matchesSearch = task.text.toLowerCase().includes(searchVal);
+                if (!matchesSearch) return false;
+
+                if (currentFilter === 'all') return true;
+                if (currentFilter === 'active') return !task.isCompleted;
+                if (currentFilter === 'completed') return task.isCompleted;
+                return true;
+            });
+
+            // Sorting: Uncompleted first, then by deadline
+            filteredTasks.sort((a, b) => {
+                if (a.isCompleted === b.isCompleted) {
+                    return new Date(a.deadline) - new Date(b.deadline);
+                }
+                return a.isCompleted ? 1 : -1;
+            });
+
+            if (filteredTasks.length === 0) {
+                document.getElementById('empty-state').classList.remove('d-none');
+            } else {
+                document.getElementById('empty-state').classList.add('d-none');
+            }
+
+            filteredTasks.forEach(task => {
+                const dateObj = new Date(task.deadline);
+                const dateStr = dateObj.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
                 
-                const toast = document.createElement('div');
-                toast.className = `toast-notification toast-${type}`;
-                toast.innerHTML = `
-                    <div class="d-flex align-items-center">
-                        <i class="fas ${icons[type]} me-3" style="font-size: 1.5rem;"></i>
-                        <div>${message}</div>
+                // Color Badge logic
+                let badgeClass = 'bg-secondary';
+                if(task.priority === 'high') badgeClass = 'bg-danger';
+                if(task.priority === 'medium') badgeClass = 'bg-warning text-dark';
+                if(task.priority === 'low') badgeClass = 'bg-success';
+
+                const html = `
+                    <div class="col-12 col-md-6 col-lg-4 task-item" id="task-${task.id}">
+                        <div class="card task-card priority-${task.priority} ${task.isCompleted ? 'task-done' : ''}">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <span class="badge ${badgeClass} rounded-pill">${task.priority.toUpperCase()}</span>
+                                    <small class="text-muted"><i class="far fa-calendar me-1"></i> ${dateStr}</small>
+                                </div>
+                                <h5 class="task-title card-title fw-bold mb-3">${task.text}</h5>
+                                
+                                <div class="d-flex justify-content-end gap-2 mt-3">
+                                    <button class="btn-action btn-check-custom" onclick="toggleComplete(${task.id})" title="${task.isCompleted ? 'Batalkan' : 'Selesai'}">
+                                        <i class="fas ${task.isCompleted ? 'fa-undo' : 'fa-check'}"></i>
+                                    </button>
+                                    <button class="btn-action btn-edit-custom" onclick="openEditModal(${task.id})" title="Edit">
+                                        <i class="fas fa-pen"></i>
+                                    </button>
+                                    <button class="btn-action btn-delete-custom" onclick="deleteTask(${task.id})" title="Hapus">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 `;
-                
-                document.body.appendChild(toast);
-                
-                setTimeout(() => {
-                    toast.style.animation = 'fadeOut 0.5s ease';
-                    setTimeout(() => toast.remove(), 500);
-                }, 3500);
-            },
-            
-            isDeadlineSoon: (deadline) => {
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-                const deadlineDate = new Date(deadline);
-                deadlineDate.setHours(0, 0, 0, 0);
-                const diffTime = deadlineDate - today;
-                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                return diffDays <= 1 && diffDays >= 0;
+                listContainer.innerHTML += html;
+            });
+            updateStats();
+        }
+
+        // Actions
+        function toggleComplete(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.isCompleted = !task.isCompleted;
+                saveTasksToStorage();
+                renderTasks();
+                if(task.isCompleted) showToast("Tugas diselesaikan! Kerja bagus.", "success");
             }
-        };
+        }
 
-        // ==================== STORAGE MANAGER ====================
-        const Storage = {
-            getUsers: () => JSON.parse(localStorage.getItem('mytodo_users') || '[]'),
-            saveUsers: (users) => localStorage.setItem('mytodo_users', JSON.stringify(users)),
-            getCurrentUser: () => JSON.parse(localStorage.getItem('mytodo_current_user') || 'null'),
-            setCurrentUser: (user) => localStorage.setItem('mytodo_current_user', JSON.stringify(user)),
-            clearCurrentUser: () => localStorage.removeItem('mytodo_current_user'),
-            getTasks: (userId) => JSON.parse(localStorage.getItem(`mytodo_tasks_${userId}`) || '[]'),
-            saveTasks: (userId, tasks) => localStorage.setItem(`mytodo_tasks_${userId}`, JSON.stringify(tasks)),
-            getRememberMe: () => localStorage.getItem('mytodo_remember') === 'true',
-            setRememberMe: (value) => localStorage.setItem('mytodo_remember', value.toString())
-        };
+        function deleteTask(id) {
+            if(!confirm("Yakin ingin menghapus tugas ini?")) return;
 
-        // ==================== AUTH MANAGER ====================
-        const Auth = {
-            register: (name, email, password) => {
-                if (!name.trim()) {
-                    Utils.showToast('Nama tidak boleh kosong!', 'error');
-                    return false;
-                }
+            const cardEl = document.getElementById(`task-${id}`);
+            // Add fade-out animation class
+            cardEl.querySelector('.card').classList.add('fade-out');
+
+            setTimeout(() => {
+                tasks = tasks.filter(t => t.id !== id);
+                saveTasksToStorage();
+                renderTasks();
+            }, 400); // Wait for animation
+        }
+
+        // Edit Logic
+        let editingTaskId = null;
+
+        function openEditModal(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                editingTaskId = id;
+                document.getElementById('edit-task-text').value = task.text;
+                document.getElementById('edit-task-priority').value = task.priority;
+                document.getElementById('edit-task-deadline').value = task.deadline;
                 
-                if (!Utils.validateEmail(email)) {
-                    Utils.showToast('Format email tidak valid!', 'error');
-                    return false;
-                }
-                
-                if (password.length < 6) {
-                    Utils.showToast('Password minimal 6 karakter!', 'error');
-                    return false;
-                }
-                
-                const users = Storage.getUsers();
-                if (users.find(u => u.email === email)) {
-                    Utils.showToast('Email sudah terdaftar!', 'error');
-                    return false;
-                }
-                
-                const newUser = {
-                    id: Date.now().toString(),
-                    name: name.trim(),
-                    email: email.toLowerCase().trim(),
-                    password: Utils.hashPassword(password),
-                    createdAt: new Date().toISOString()
-                };
-                
-                users.push(newUser);
-                Storage.saveUsers(users);
-                Utils.showToast('Registrasi berhasil! Silakan login.', 'success');
-                return true;
-            },
-            
-            login: (email, password, remember) => {
-                const users = Storage.getUsers();
-                const user = users.find(u => 
-                    u.email === email.toLowerCase().trim() && 
-                    u.password === Utils.hashPassword(password)
-                );
-                
-                if (!user) {
-                    Utils.showToast('Email atau password salah!', 'error');
-                    return false;
-                }
-                
-                Storage.setCurrentUser(user);
-                Storage.setRememberMe(remember);
-                Utils.showToast(`Selamat datang, ${user.name}!`, 'success');
-                return true;
-            },
-            
-            logout: () => {
-                Storage.clearCurrentUser();
-                Storage.setRememberMe(false);
-                Utils.showToast('Berhasil logout!', 'success');
-                App.showLogin();
-            },
-            
-            isLoggedIn: () => Storage.getCurrentUser() !== null,
-            
-            forgotPassword: (email) => {
-                const users = Storage.getUsers();
-                const user = users.find(u => u.email === email.toLowerCase().trim());
-                
-                if (!user) {
-                    Utils.showToast('Email tidak ditemukan!', 'error');
-                    return false;
-                }
-                
-                Utils.showToast('Link reset password telah dikirim ke email Anda (simulasi).', 'info');
-                return true;
-            },
-            
-            updateProfile: (name, email) => {
-                if (!name.trim()) {
-                    Utils.showToast('Nama tidak boleh kosong!', 'error');
-                    return false;
-                }
-                
-                if (!Utils.validateEmail(email)) {
-                    Utils.showToast('Format email tidak valid!', 'error');
-                    return false;
-                }
-                
-                const currentUser = Storage.getCurrentUser();
-                const users = Storage.getUsers();
-                
-                // Check if email is taken by another user
-                const emailExists = users.find(u => 
-                    u.email === email.toLowerCase().trim() && 
-                    u.id !== currentUser.id
-                );
-                
-                if (emailExists) {
-                    Utils.showToast('Email sudah digunakan pengguna lain!', 'error');
-                    return false;
-                }
-                
-                const index = users.findIndex(u => u.id === currentUser.id);
-                if (index !== -1) {
-                    users[index].name = name.trim();
-                    users[index].email = email.toLowerCase().trim();
-                    Storage.saveUsers(users);
-                    Storage.setCurrentUser(users[index]);
-                    Utils.showToast('Profil berhasil diperbarui!', 'success');
-                    return true;
-                }
-                
-                return false;
+                const modal = new bootstrap.Modal(document.getElementById('editTaskModal'));
+                modal.show();
             }
-        };
+        }
 
-        // ==================== TASK MANAGER ====================
-        const TaskManager = {
-            getTasks: () => {
-                const user = Storage.getCurrentUser();
-                if (!user) return [];
-                return Storage.getTasks(user.id);
-            },
-            
-            saveTasks: (tasks) => {
-                const user = Storage.getCurrentUser();
-                if (!user) return;
-                Storage.saveTasks(user.id, tasks);
-            },
-            
-            addTask: (data) => {
-                const tasks = TaskManager.getTasks();
-                const newTask = {
-                    id: Date.now().toString(),
-                    title: data.title.trim(),
-                    description: data.description.trim(),
-                    deadline: data.deadline,
-                    priority: data.priority,
-                    category: data.category,
-                    completed: false,
-                    createdAt: new Date().toISOString()
-                };
+        function saveTaskChanges() {
+            const task = tasks.find(t => t.id === editingTaskId);
+            if (task) {
+                task.text = document.getElementById('edit-task-text').value;
+                task.priority = document.getElementById('edit-task-priority').value;
+                task.deadline = document.getElementById('edit-task-deadline').value;
                 
-                tasks.push(newTask);
-                TaskManager.saveTasks(tasks);
-                Utils.showToast('Tugas berhasil ditambahkan!', 'success');
-                return newTask;
-            },
-            
-            updateTask: (id, updates) => {
-                const tasks = TaskManager.getTasks();
-                const index = tasks.findIndex(t => t.id === id);
+                saveTasksToStorage();
+                renderTasks();
                 
-                if (index !== -1) {
-                    tasks[index] = { 
-                        ...tasks[index], 
-                        ...updates,
-                        title: updates.title.trim(),
-                        description: updates.description.trim()
-                    };
-                    TaskManager.saveTasks(tasks);
-                    Utils.showToast('Tugas berhasil diperbarui!', 'success');
-                    return true;
-                }
-                return false;
-            },
-            
-            deleteTask: (id) => {
-                const tasks = TaskManager.getTasks();
-                const filtered = tasks.filter(t => t.id !== id);
-                TaskManager.saveTasks(filtered);
-                Utils.showToast('Tugas berhasil dihapus!', 'success');
-            },
-            
-            toggleComplete: (id) => {
-                const tasks = TaskManager.getTasks();
-                const task = tasks.find(t => t.id === id);
+                // Hide modal manually
+                const modalEl = document.getElementById('editTaskModal');
+                const modal = bootstrap.Modal.getInstance(modalEl);
+                modal.hide();
                 
-                if (task) {
-                    task.completed = !task.completed;
-                    TaskManager.saveTasks(tasks);
-                    return task.completed;
-                }
-                return false;
-            },
-            
-            filterTasks: (status, category) => {
-                let tasks = TaskManager.getTasks();
-                
-                // Filter by category
-                if (category && category !== 'all') {
-                    tasks = tasks.filter(t => t.category === category);
-                }
-                
-                // Filter by status
-                switch(status) {
-                    case 'completed':
-                        return tasks.filter(t => t.completed);
-                    case 'active':
-                        return tasks.filter(t => !t.completed);
-                    default:
-                        return tasks;
-                }
-            },
-            
-            getTaskStats: () => {
-                const tasks = TaskManager.getTasks();
-                return {
-                    total: tasks.length,
-                    completed: tasks.filter(t => t.completed).length,
-                    active: tasks.filter(t => !t.completed).length,
-                    highPriority: tasks.filter(t => t.priority === 'high' && !t.completed).length
-                };
+                showToast("Perubahan disimpan", "success");
             }
-        };
+        }
 
-        // ==================== APP MANAGER ====================
-        const App = {
-            currentFilter: 'all',
-            currentCategory: 'all',
-            
-            init: () => {
-                const motivations = [
-                    "🚀 Setiap pencapaian dimulai dari satu langkah kecil!",
-                    "💪 Kamu lebih kuat dari yang kamu kira!",
-                    "✨ Hari ini adalah kesempatan untuk menjadi lebih baik!",
-                    "🔑 Produktivitas adalah kunci kesuksesan!",
-                    "🎯 Atur tugasmu, raih impianmu!",
-                    "⭐ Fokus pada progres, bukan kesempurnaan!",
-                    "🌟 Percaya pada dirimu sendiri!",
-                    "🎨 Kreativitas lahir dari ketenangan pikiran!"
-                ];
-                
-                const randomMotivation = motivations[Math.floor(Math.random() * motivations.length)];
-                document.getElementById('motivationText').textContent = randomMotivation;
-                
-                setTimeout(() => {
-                    document.getElementById('loadingScreen').style.opacity = '0';
-                    setTimeout(() => {
-                        document.getElementById('loadingScreen').style.display = 'none';
-                        
-                        if (Auth.isLoggedIn() && Storage.getRememberMe()) {
-                            App.showDashboard();
-                        } else {
-                            App.showLogin();
-                        }
-                    }, 500);
-                }, 2000);
-            },
-            
-            updateNav: (isLoggedIn) => {
-                const navMenu = document.getElementById('navMenu');
-                
-                if (isLoggedIn) {
-                    const user = Storage.getCurrentUser();
-                    navMenu.innerHTML = `
-                        <li class="nav-item">
-                            <a class="nav-link" href="#" onclick="App.showDashboard(); return false;">
-                                <i class="fas fa-home"></i> Dashboard
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#" onclick="App.showProfile(); return false;">
-                                <i class="fas fa-user"></i> Profil
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#" onclick="Auth.logout(); return false;">
-                                <i class="fas fa-sign-out-alt"></i> Logout
-                            </a>
-                        </li>
-                    `;
-                } else {
-                    navMenu.innerHTML = '';
-                }
-            },
-            
-            showLogin: () => {
-                App.updateNav(false);
-                
-                const container = document.getElementById('mainContainer');
-                container.innerHTML = `
-                    <div class="auth-container">
-                        <div class="auth-card">
-                            <div class="auth-header">
-                                <h2><i class="fas fa-sign-in-alt"></i> Selamat Datang</h2>
-                                <p>Masuk ke akun Anda untuk mulai mengelola tugas</p>
-                            </div>
-                            <form id="loginForm">
-                                <div class="mb-3">
-                                    <label class="form-label"><i class="fas fa-envelope"></i> Email</label>
-                                    <input type="email" class="form-control" id="loginEmail" placeholder="nama@email.com" required>
-                                </div>
-                                <div class="mb-3">
-                                    <label class="form-label"><i class="fas fa-lock"></i> Password</label>
-                                    <input type="password" class="form-control" id="loginPassword" placeholder="Masukkan password" required>
-                                </div>
-                                <div class="mb-3 form
+    </script>
+</body>
+</html>
